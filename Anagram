@@ -1,0 +1,19 @@
+##Check if two Strings are Anagrams of each other
+Problem Description
+You are given two lowercase English strings, s and t. Your goal is to determine if s and t are anagrams of each other. This means they should contain the exact same letters, each appearing the same number of times, but they don’t have to be in the same order.
+
+class Solution:
+    def isAnagram(self, s: str, t: str) -> bool:
+        if len(s) != len(t):
+            return False
+        seen = {}
+        for ch in s:
+            seen[ch] = seen.get(ch,0) + 1
+        for ch in t:
+            if ch not in seen:
+                return False
+            seen[ch] -= 1
+            if seen[ch] < 0:
+                return False
+        return True
+        
